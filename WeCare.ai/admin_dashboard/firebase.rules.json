@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "employees": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'"
+    },
+    "clients": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'caregiver')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'"
+    },
+    "tasks": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'caregiver')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'"
+    },
+    "locations": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'caregiver'"
+    },
+    "photos": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() == 'manager' || root.child('users').child(auth.uid).child('role').val() == 'caregiver')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'caregiver'"
+    },
+    "ai_analysis": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() == 'manager'"
+    }
+  }
+}

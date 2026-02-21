@@ -1,0 +1,30 @@
+{
+  "functions": {
+    "predeploy": [
+      "npm --prefix admin_dashboard/functions run lint",
+      "npm --prefix admin_dashboard/functions run build"
+    ],
+    "source": "admin_dashboard/functions"
+  },
+  "hosting": {
+    "public": "admin_dashboard/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "storage": {
+    "rules": "admin_dashboard/firebase.rules.json"
+  },
+  "firestore": {
+    "rules": "admin_dashboard/firebase.rules.json",
+    "indexes": "admin_dashboard/firestore.indexes.json"
+  }
+}
