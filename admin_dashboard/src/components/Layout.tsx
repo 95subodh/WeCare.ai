@@ -7,6 +7,7 @@ import {
   Drawer,
   List,
   ListItem,
+  ListItemButton,
   ListItemIcon,
   ListItemText,
   Box,
@@ -189,8 +190,7 @@ const Layout: React.FC = () => {
         <Divider />
         <List>
           {menuItems.map((item) => (
-            <ListItem
-              button
+            <ListItemButton
               key={item.text}
               component={Link}
               to={item.path}
@@ -209,7 +209,7 @@ const Layout: React.FC = () => {
                 {item.icon}
               </ListItemIcon>
               <ListItemText primary={item.text} />
-            </ListItem>
+            </ListItemButton>
           ))}
         </List>
         <Divider />

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "wecare-ai"
+  },
+  "targets": {
+    "wecare-ai": {
+      "hosting": {
+        "wecare-ai-admin": [
+          "admin_dashboard"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

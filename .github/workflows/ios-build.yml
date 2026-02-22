@@ -1,0 +1,105 @@
+name: iOS Build & Release
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'we_care_ai/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        working-directory: we_care_ai
+        run: flutter pub get
+
+      - name: Install CocoaPods dependencies
+        working-directory: we_care_ai/ios
+        run: |
+          gem install cocoapods
+          pod repo update
+          pod install
+
+      - name: Import provisioning profiles and certificates
+        uses: apple-actions/import-codesign-certs@v2
+        with:
+          p12-file-base64: ${{ secrets.IOS_DISTRIBUTION_CERTIFICATE_B64 }}
+          p12-password: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
+
+      - name: Install provisioning profile
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "${{ secrets.IOS_PROVISIONING_PROFILE_B64 }}" | base64 -d > ~/Library/MobileDevice/Provisioning\ Profiles/wecare-profile.mobileprovision
+
+      - name: Build iOS App
+        working-directory: we_care_ai
+        run: |
+          flutter build ios \
+            --release \
+            --no-codesign \
+            -v
+
+      - name: Create iOS App Archive
+        working-directory: we_care_ai/ios
+        run: |
+          xcodebuild -workspace Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -archivePath build/Runner.xcarchive \
+            archive \
+            -allowProvisioningUpdates \
+            CODE_SIGN_IDENTITY="${{ secrets.IOS_CODE_SIGN_IDENTITY }}" \
+            PROVISIONING_PROFILE_SPECIFIER="${{ secrets.IOS_PROVISIONING_PROFILE_SPECIFIER }}"
+
+      - name: Export IPA
+        working-directory: we_care_ai/ios
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/Runner.xcarchive \
+            -exportPath build/ipa \
+            -exportOptionsPlist build/ExportOptions.plist
+
+      - name: Upload to TestFlight (Internal Testing)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          xcrun altool --upload-app \
+            -f we_care_ai/ios/build/ipa/we_care_ai.ipa \
+            -t ios \
+            -u "${{ secrets.APPLE_ID }}" \
+            -p "${{ secrets.APPLE_ID_PASSWORD }}" \
+            --verbose
+
+      - name: Create GitHub Release (Draft)
+        if: github.ref == 'refs/heads/develop'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: we_care_ai/ios/build/ipa/*.ipa
+          draft: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-artifacts
+          path: we_care_ai/ios/build/
+          retention-days: 30

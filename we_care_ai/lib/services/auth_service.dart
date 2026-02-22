@@ -1,11 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:we_care_ai/models/user.dart';
 import 'package:we_care_ai/models/company.dart';
 
 /// Authentication service for multi-tenant SaaS platform
 class AuthService {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final firebase_auth.FirebaseAuth _auth = firebase_auth.FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   /// Stream to listen to authentication state changes
@@ -22,7 +22,7 @@ class AuthService {
   /// Sign in with email and password
   Future<User?> signInWithEmailAndPassword(String email, String password) async {
     try {
-      final UserCredential userCredential = await _auth.signInWithEmailAndPassword(
+      final firebase_auth.UserCredential userCredential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -43,7 +43,7 @@ class AuthService {
     UserRole role,
   ) async {
     try {
-      final UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
+      final firebase_auth.UserCredential userCredential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
@@ -109,7 +109,7 @@ class AuthService {
   }
 
   /// Get user from Firebase and Firestore
-  Future<User?> _getUserFromFirebase(User? firebaseUser) async {
+  Future<User?> _getUserFromFirebase(firebase_auth.User? firebaseUser) async {
     if (firebaseUser == null) return null;
 
     try {

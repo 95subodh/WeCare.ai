@@ -343,7 +343,7 @@ const ClientManagement: React.FC = () => {
                 <Select
                   value={newClient.status}
                   label="Status"
-                  onChange={(e) => setNewClient({ ...newClient, status: e.target.value as 'Active' | 'Discharged' | 'Pending' })}
+                  onChange={(e) => setNewClient({ ...newClient, status: e.target.value as typeof newClient.status })}
                 >
                   <MenuItem value="Active">Active</MenuItem>
                   <MenuItem value="Pending">Pending</MenuItem>

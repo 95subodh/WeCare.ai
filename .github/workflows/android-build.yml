@@ -1,0 +1,83 @@
+name: Android Build & Release
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    paths:
+      - 'we_care_ai/**'
+      - '.github/workflows/android-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        working-directory: we_care_ai
+        run: flutter pub get
+
+      - name: Create keystore file
+        working-directory: we_care_ai/android/app
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 -d > keystore.jks
+          ls -la keystore.jks
+
+      - name: Build Android App Bundle
+        working-directory: we_care_ai
+        run: |
+          flutter build appbundle \
+            --release \
+            -v
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/we_care_ai/android/app/keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+      - name: Upload to Google Play Internal Testing
+        uses: r0adkll/upload-google-play@v1
+        if: github.ref == 'refs/heads/main'
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.wecare.ai
+          releaseFiles: we_care_ai/build/app/outputs/bundle/release/app-release.aab
+          track: internal
+          inAppUpdatePriority: 5
+
+      - name: Create GitHub Release (Draft)
+        if: github.ref == 'refs/heads/develop'
+        uses: softprops/action-gh-release@v1
+        with:
+          files: we_care_ai/build/app/outputs/bundle/release/app-release.aab
+          draft: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-artifacts
+          path: we_care_ai/build/app/outputs/
+          retention-days: 30

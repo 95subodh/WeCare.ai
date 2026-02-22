@@ -1,10 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:we_care_ai/screens/auth/login_screen.dart';
 import 'package:we_care_ai/screens/caregiver/task_dashboard.dart';
 import 'package:we_care_ai/services/auth_service.dart';
 import 'package:provider/provider.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (e) {
+    print('Firebase initialization error: $e');
+  }
+  
   runApp(const WeCareApp());
 }
 
@@ -48,13 +60,18 @@ class AuthWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authService = Provider.of<AuthService>(context);
-    final user = authService.currentUser;
+    try {
+      final authService = Provider.of<AuthService>(context);
+      final user = authService.currentUser;
 
-    if (user == null) {
+      if (user == null) {
+        return const LoginScreen();
+      } else {
+        return const TaskDashboardScreen();
+      }
+    } catch (e) {
+      print('AuthWrapper error: $e');
       return const LoginScreen();
-    } else {
-      return const TaskDashboardScreen();
     }
   }
 }

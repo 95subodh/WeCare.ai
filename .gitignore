@@ -1,0 +1,43 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Admin Dashboard
+admin_dashboard/dist/
+admin_dashboard/node_modules/
+admin_dashboard/.firebase/
+
+# Flutter
+we_care_ai/.dart_tool/
+we_care_ai/build/
+we_care_ai/.flutter-plugins
+we_care_ai/.flutter-plugins-dependencies
+
+# iOS
+we_care_ai/ios/Pods/
+we_care_ai/ios/Runner.xcworkspace/xcuserdata/
+we_care_ai/ios/Flutter/Flutter.podspec
+
+# Android
+we_care_ai/android/.gradle/
+we_care_ai/android/local.properties
+we_care_ai/android/captures/
+
+# Misc
+*.log
+.firebase/
+
+# Service account keys (NEVER commit these!)
+*-service-account-key.json
+*.jks
+*.keystore

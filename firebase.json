@@ -1,0 +1,25 @@
+{
+  "hosting": {
+    "public": "admin_dashboard/dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": [
+    {
+      "bucket": "wecare-ai.appspot.com",
+      "rules": "storage.rules"
+    }
+  ]
+}

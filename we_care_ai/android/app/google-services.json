@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "892500107784",
+    "project_id": "wecare-ai",
+    "storage_bucket": "wecare-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:892500107784:android:c7c99ffa1c450e1b1067bd",
+        "android_client_info": {
+          "package_name": "com.wecare.ai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "892500107784-uiqe3t9gtg3iabjufscm95l2jdkmg77e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDPG3wkcHjTMAoxX0rIKKOZZBvZkxraC7w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "892500107784-uiqe3t9gtg3iabjufscm95l2jdkmg77e.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "892500107784-hd4l74b0g91r5usq6otr4fi08ffns86g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.wecare.ai"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

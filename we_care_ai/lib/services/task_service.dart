@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:we_care_ai/models/task.dart';
-import 'package:we_care_ai/models/task_completion.dart';
 
 /// Service for managing tasks in the caregiver app
 class TaskService {

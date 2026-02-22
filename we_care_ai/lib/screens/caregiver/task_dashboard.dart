@@ -6,6 +6,7 @@ import 'package:we_care_ai/models/user.dart';
 import 'package:we_care_ai/services/auth_service.dart';
 import 'package:we_care_ai/services/task_service.dart';
 import 'package:we_care_ai/widgets/task_list.dart';
+import 'package:we_care_ai/screens/caregiver/task_completion_screen.dart';
 import 'package:intl/intl.dart';
 
 /// Main dashboard screen for caregivers to manage their tasks

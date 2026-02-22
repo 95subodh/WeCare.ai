@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:we_care_ai/services/auth_service.dart';
+import 'package:we_care_ai/models/user.dart';
 
 /// Login screen for caregiver and manager authentication
 class LoginScreen extends StatefulWidget {

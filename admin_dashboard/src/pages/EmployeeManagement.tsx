@@ -330,7 +330,7 @@ const EmployeeManagement: React.FC = () => {
                 select
                 label="Role"
                 value={newEmployee.role}
-                onChange={(e) => setNewEmployee({ ...newEmployee, role: e.target.value as 'Manager' | 'Caregiver' })}
+                onChange={(e) => setNewEmployee({ ...newEmployee, role: e.target.value as typeof newEmployee.role })}
                 SelectProps={{
                   native: true,
                 }}
@@ -345,7 +345,7 @@ const EmployeeManagement: React.FC = () => {
                 select
                 label="Status"
                 value={newEmployee.status}
-                onChange={(e) => setNewEmployee({ ...newEmployee, status: e.target.value as 'Active' | 'Inactive' | 'Suspended' })}
+                onChange={(e) => setNewEmployee({ ...newEmployee, status: e.target.value as typeof newEmployee.status })}
                 SelectProps={{
                   native: true,
                 }}
